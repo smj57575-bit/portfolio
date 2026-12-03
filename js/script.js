@@ -233,6 +233,7 @@ const PROJECT_GROUPS = [
         ['3', 'IRC국제구조위원회 캠페인 페이지'],
     ] },
     { name: 'Personal Project', items: [
+        ['10', '브릿지페이지 CMS'],
         ['9', 'React 관리자 연동 홈페이지'],
         ['6', 'AI Smart 홈페이지 제작'],
     ] },

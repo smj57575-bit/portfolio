@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>브릿지페이지 CMS - 상세</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/detail.css">
+</head>
+<body class="detail-body">
+    <div class="page">
+        <header class="topbar">
+            <div class="topbar__inner">
+                <a href="index.html" class="brand">
+                    <span class="brand__dot" aria-hidden="true"></span>
+                    <span>PORTFOLIO</span>
+                </a>
+                <a href="index.html#personal" class="back-btn">← 돌아가기</a>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="detail-hero">
+                <div class="hero-kicker">
+                    <span class="status-pill">개인 프로젝트</span>
+                    <span>2026년 11월</span>
+                    <span>기획 · UI/UX · React · PHP</span>
+                </div>
+
+                <h1 class="detail-title">브릿지페이지 CMS</h1>
+
+                <p class="detail-lead">
+                    배너 광고와 연결되는 랜딩 페이지(브릿지페이지)를 관리자 화면에서 직접 만들고 고치는 서비스입니다. 블록형으로 조립되는 페이지라 내용이 자주 바뀌는데, SEO · GEO 설정을 코드로 따로 관리하면 반영이 늦어집니다. 그래서 관리자에서 내용을 바꾸면 메타 태그와 구조화 데이터(JSON-LD)가 자동으로 함께 바뀌고, 필요하면 직접 입력할 수도 있도록 만들었습니다. 제안용으로 개인적으로 제작했으며, 정식 발표는 하지 않고 의견으로만 전달했습니다.
+                </p>
+
+                <dl class="detail-summary">
+                    <div>
+                        <dt>프로젝트 유형</dt>
+                        <dd>개인 프로젝트 (보험사 광고 랜딩 제안용 · 발표 없이 의견 전달)</dd>
+                    </div>
+                    <div>
+                        <dt>핵심 기능</dt>
+                        <dd>관리자 입력 → 메타 · JSON-LD 자동 생성</dd>
+                    </div>
+                    <div>
+                        <dt>담당 범위</dt>
+                        <dd>기획 · 관리자 UI 설계 · React 데모 · PHP 버전</dd>
+                    </div>
+                    <div>
+                        <dt>구성</dt>
+                        <dd>React 데모(localStorage) + PHP · MySQL 버전</dd>
+                    </div>
+                    <div>
+                        <dt>SEO 분석</dt>
+                        <dd>96 / 100 · A+ (사내 SEO 분석 도구)</dd>
+                    </div>
+                </dl>
+
+                <div class="tech-stack">
+                    <span class="tech-stack__label">기술</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">TypeScript</span>
+                    <span class="tech-badge">Vite</span>
+                    <span class="tech-badge">PHP</span>
+                    <span class="tech-badge">MySQL</span>
+                    <span class="tech-badge">JSON-LD</span>
+                    <span class="tech-badge">Open Graph</span>
+                </div>
+                <div class="tech-stack tech-stack--tools">
+                    <span class="tech-stack__label">작업 도구</span>
+                    <span class="tech-badge">Claude</span>
+                    <span class="tech-badge">GitHub Actions</span>
+                </div>
+            </div>
+
+            <section class="detail-section">
+                <div class="section-head">
+                    <span class="section-head__idx">01</span>
+                    <h2 class="section-title">프로젝트 개요</h2>
+                </div>
+                <dl class="overview">
+                    <div>
+                        <dt>배경</dt>
+                        <dd>배너 광고만 운영하던 보험사에, 광고와 연결할 브릿지 웹페이지를 서비스로 만들어 주는 제안을 준비했습니다.</dd>
+                    </div>
+                    <div>
+                        <dt>진행 상태</dt>
+                        <dd>제안용으로 개인적으로 제작한 데모이며, 정식 발표는 하지 않고 의견으로만 전달했습니다.</dd>
+                    </div>
+                    <div>
+                        <dt>과제</dt>
+                        <dd>블록형으로 조립되는 페이지라 광고마다 내용이 빠르게 바뀌는데, 메타 · 스키마를 코드로 따로 관리하면 SEO · GEO 점수 반영이 늦어집니다.</dd>
+                    </div>
+                    <div>
+                        <dt>해결</dt>
+                        <dd>관리자에서 내용을 바꾸면 title · description · og · canonical · robots와 JSON-LD가 자동으로 함께 바뀌고, 필요한 값은 직접 입력해 덮어쓸 수 있도록 구성했습니다.</dd>
+                    </div>
+                    <div>
+                        <dt>작업 범위</dt>
+                        <dd>기획, 관리자 화면 설계(편집 1~9단계 · 실시간 미리보기 · 점검 패널), React 데모, PHP · MySQL 버전, 웹 접근성</dd>
+                    </div>
+                    <div>
+                        <dt>적용 기술</dt>
+                        <dd>React · TypeScript · Vite · PHP · MySQL · JSON-LD · Open Graph</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="detail-section">
+                <div class="section-head">
+                    <span class="section-head__idx">02</span>
+                    <h2 class="section-title">주요 화면</h2>
+                </div>
+                <div class="case-list">
+                    <article class="case">
+                        <a class="case__shot" href="https://smj57575-bit.github.io/bridge-page-cms/" target="_blank" rel="noopener noreferrer">
+                            <img src="./images/bridge-pc.webp" alt="브릿지페이지 랜딩 PC 화면: 첫 화면 제목, 보험료 계산 버튼, 뒤집히는 질문 카드" loading="lazy">
+                        </a>
+                        <div class="case__body">
+                            <h3 class="case__name">랜딩(브릿지페이지)</h3>
+                            <p class="case__meta">광고 클릭 후 도착하는 페이지</p>
+                            <p class="case__desc">
+                                첫 화면, 계산 버튼, 뒤집히는 질문 카드, 핵심 정보 요약, 가입 후기, FAQ, 필수 유의사항을 블록으로 조립합니다. 제목 계층(h1 › h2 › h3)과 시맨틱 마크업을 지키고, 키보드 조작 · 화면낭독기 · 움직임 줄이기 설정에 대응했습니다.
+                            </p>
+                            <div class="case__tags">
+                                <span class="case__tag">블록형 페이지</span>
+                                <span class="case__tag">시맨틱 마크업</span>
+                                <span class="case__tag">웹 접근성</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="case">
+                        <a class="case__shot" href="https://smj57575-bit.github.io/bridge-page-cms/admin" target="_blank" rel="noopener noreferrer">
+                            <img src="./images/bridge-admin-editor.webp" alt="관리자 페이지 편집 화면: 왼쪽 1~9단계 목차, 가운데 입력 폼, 오른쪽 모바일 실시간 미리보기" loading="lazy">
+                        </a>
+                        <div class="case__body">
+                            <h3 class="case__name">관리자 편집</h3>
+                            <p class="case__meta">편집 1~9단계 · 실시간 미리보기</p>
+                            <p class="case__desc">
+                                편집 단계를 랜딩 화면의 위에서 아래 순서로 나눴습니다. 입력칸을 누르면 미리보기에서 그 영역이 표시되고, 미리보기 영역을 누르면 해당 입력칸으로 이동합니다. 저장과 공개를 분리해 필수 칸을 모두 채워야 공개할 수 있습니다.
+                            </p>
+                            <div class="case__tags">
+                                <span class="case__tag">입력칸 ↔ 미리보기 연결</span>
+                                <span class="case__tag">저장 · 공개 분리</span>
+                                <span class="case__tag">모바일 · PC 미리보기</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="case">
+                        <a class="case__shot" href="https://smj57575-bit.github.io/bridge-page-cms/admin" target="_blank" rel="noopener noreferrer">
+                            <img src="./images/bridge-admin-seo.webp" alt="관리자 검색·공유 문구 단계: 검색 결과 미리보기, title과 meta description 입력, 검색 노출 스위치, 점검 점수 88" loading="lazy">
+                        </a>
+                        <div class="case__body">
+                            <h3 class="case__name">검색 · 공유 문구</h3>
+                            <p class="case__meta">8단계 · 메타 태그 편집</p>
+                            <p class="case__desc">
+                                구글 · 네이버 검색 결과와 카카오톡 공유 미리보기를 보면서 title · meta description · og를 다듬습니다. 비워 두면 첫 화면 제목과 상품명으로 자동 생성되고, '빈 칸 자동 채우기'로 검색 · AI 칸 초안을 한 번에 채울 수 있습니다.
+                            </p>
+                            <div class="case__tags">
+                                <span class="case__tag">검색 결과 미리보기</span>
+                                <span class="case__tag">빈 칸 자동 채우기</span>
+                                <span class="case__tag">점검 점수</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="detail-section">
+                <div class="section-head">
+                    <span class="section-head__idx">03</span>
+                    <h2 class="section-title">SEO · AEO · GEO 자동화</h2>
+                </div>
+                <p class="section-content">
+                    페이지 내용이 바뀔 때마다 개발자가 메타와 스키마를 고치지 않아도 되도록, 관리자 입력값에서 검색 · AI 노출용 정보를 자동으로 만들고 비어 있으면 페이지 내용으로 채웁니다.
+                </p>
+                <ol class="flow">
+                    <li class="flow__item">
+                        <h3>메타 태그 자동 생성</h3>
+                        <p>title · description · og · canonical · robots를 입력값에서 만들고, 비어 있으면 첫 화면 제목 · 부제 · 핵심 요약으로 대신 채웁니다.</p>
+                    </li>
+                    <li class="flow__item">
+                        <h3>JSON-LD @graph</h3>
+                        <p>WebPage · Organization · WebSite · FinancialProduct · FAQPage · BreadcrumbList를 하나의 @graph로 묶어 출력합니다. 스키마 종류는 관리자에서 켜고 끕니다.</p>
+                    </li>
+                    <li class="flow__item">
+                        <h3>내용 점검</h3>
+                        <p>키워드가 본문에 있는지, 설명 · 요약에 상품명이 있는지, 글자 수가 적당한지 점검하고 공개 가능 여부와 권장 사항을 점수로 보여 줍니다.</p>
+                    </li>
+                    <li class="flow__item">
+                        <h3>광고 · 랜딩 일치도</h3>
+                        <p>광고 문구가 약속한 말이 랜딩 첫 화면에 있는지 확인해 점수로 보여 줍니다.</p>
+                    </li>
+                </ol>
+                <div class="code-preview-list" style="margin-top:24px;">
+                    <details class="code-card">
+                        <summary>
+                            <span class="code-card__title">메타 · JSON-LD 자동 생성 <span class="code-card__lang">TypeScript</span></span>
+                            <span class="code-card__hint">관리자 입력값이 비어 있으면 페이지 내용으로 대신 채우고, 켜 둔 스키마만 @graph에 담기 (일부 발췌)</span>
+                        </summary>
+                        <div class="code-card__body">
+                            <pre><code class="language-typescript">export function pageMeta(page: Page) {
+  const { settings: set, product: p, variant: v, faqs } = page
+  // 직접 입력한 값이 우선, 비어 있으면 첫 화면 제목 · 부제 · 요약으로 대신 채운다
+  const title = clean(v.seo_title) || (clean(v.hero_title) ? clean(v.hero_title) + ' | ' : '') + p.name + ' | ' + set.brand_name
+  const desc  = clean(v.seo_description) || clean(v.hero_subtitle) || clean(v.key_summary)
+  const url   = v.canonical_url || origin + publicPath(p, v)
+
+  const graph = [{ '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description: desc /* ... */ }]
+  if (hasOrg)     graph.push({ '@type': 'Organization', /* ... */ })
+  if (hasSite)    graph.push({ '@type': 'WebSite', /* ... */ })
+  if (hasProduct) graph.push({ '@type': 'FinancialProduct', /* ... */ })
+  if (v.faq_schema &amp;&amp; qa.length) graph.push({ '@type': 'FAQPage', mainEntity: qa.map(/* Question · Answer */) })
+  if (set.breadcrumb_schema === '1') graph.push({ '@type': 'BreadcrumbList', /* 브랜드 › 상품 › 페이지 */ })
+
+  return {
+    title, description: desc, canonical: url,
+    robots: v.robots_index ? 'index, follow, max-image-preview:large' : 'noindex, nofollow',
+    ogTitle: clean(v.og_title) || title, ogDesc: clean(v.og_description) || desc,
+    jsonld: { '@context': 'https://schema.org', '@graph': graph },
+  }
+}</code></pre>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section class="detail-section">
+                <div class="section-head">
+                    <span class="section-head__idx">04</span>
+                    <h2 class="section-title">SEO 분석 결과</h2>
+                </div>
+                <dl class="measure">
+                    <div><dt>측정 도구</dt><dd>사내 SEO 분석 도구</dd></div>
+                    <div><dt>측정 대상</dt><dd>정기보험 · 기본 페이지 (term-default)</dd></div>
+                    <div><dt>측정 시점</dt><dd>2026.11.25</dd></div>
+                    <div><dt>진단 기준</dt><dd>Title · Meta · Heading · Image · Schema 5개 항목, 항목별 20점 · 총 100점</dd></div>
+                    <div><dt>결과</dt><dd>96 / 100 · A+ (Title 20 · Meta 20 · Heading 18 · Image 18 · Schema 20) · 개선 권고 2건 · 정상 통과 19건</dd></div>
+                </dl>
+                <figure class="shot" style="margin-top:24px;">
+                    <a class="shot__img" href="./images/bridge-seo-report.webp" target="_blank" rel="noopener noreferrer"><img src="./images/bridge-seo-report.webp" alt="사내 SEO 분석 도구 리포트: 종합 점수 96/100 A+, Title 20 Meta 20 Heading 18 Image 18 Schema 20" loading="lazy"></a>
+                    <figcaption>SEO 종합 점수 96 / 100 · A+</figcaption>
+                </figure>
+            </section>
+
+            <section class="detail-section">
+                <div class="section-head">
+                    <span class="section-head__idx">05</span>
+                    <h2 class="section-title">모바일 화면</h2>
+                </div>
+                <p class="section-content">
+                    모바일에서는 블록을 한 줄로 쌓고, PC에서는 첫 화면과 질문 카드를 2단으로 넓혀 보여 줍니다.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:24px; margin-top:24px;">
+                    <article class="case" style="width:280px;">
+                        <div class="case__shot" style="aspect-ratio:375 / 669;">
+                            <img src="./images/bridge-mobile.webp" alt="브릿지페이지 랜딩 모바일 화면" loading="lazy">
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="detail-section">
+                <div class="section-head">
+                    <span class="section-head__idx">06</span>
+                    <h2 class="section-title">주요 성과</h2>
+                </div>
+                <div class="result-panel">
+                    <ul class="result-list">
+                        <li>관리자 입력만으로 메타 태그와 JSON-LD가 함께 바뀌는 구조를 만들어, 페이지 수정이 곧바로 검색 · AI 노출 정보에 반영되도록 함</li>
+                        <li>사내 SEO 분석 도구 기준 96 / 100 · A+ (Title · Meta · Schema 만점)</li>
+                        <li>저장과 공개를 분리하고 필수 칸 점검을 넣어, 비어 있는 페이지가 공개되지 않도록 함</li>
+                        <li>서버 없이 체험할 수 있는 React 데모를 GitHub Pages에 자동 배포</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="detail-section">
+                <div class="links-section">
+                    <a href="https://smj57575-bit.github.io/bridge-page-cms/" target="_blank" rel="noopener noreferrer" class="link-btn">
+                        💻 데모사이트 보기 →
+                    </a>
+                    <a href="https://github.com/smj57575-bit/bridge-page-cms" target="_blank" rel="noopener noreferrer" class="link-btn link-btn-secondary">
+                        📂 GitHub 코드 보기 →
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>
