@@ -214,6 +214,10 @@ html { scroll-behavior: smooth; }
 /* Footer */
 .home .footer { padding: 0 0 40px; background: var(--ink); color: rgba(255, 255, 255, 0.45); font-size: 0.8rem; }
 .home .footer__inner { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.home .footer__visits { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.home .footer__visits[hidden] { display: none; }
+.home .footer__visits b { color: rgba(255, 255, 255, 0.85); font-weight: 600; }
+.home .footer__visits i { font-style: normal; margin: 0 4px; }
 
 @media (max-width: 640px) {
     .home .container { width: calc(100% - 32px); }
@@ -291,4 +295,9 @@ html { scroll-behavior: smooth; }
 @media (max-width: 360px) {
     .home .brand { display: none; }   /* 아주 좁은 화면은 메뉴 4개가 들어가도록 로고 점도 숨김 */
     .home .nav a { padding: 0 7px; }
+}
+
+@media (max-width: 640px) {
+    .home .footer__inner { flex-direction: column; gap: 6px; }
+    .home .footer__visits { margin-top: 6px; }
 }

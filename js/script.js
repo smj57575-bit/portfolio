@@ -262,3 +262,40 @@ if (detailMain && detailGroup) {
     pager.innerHTML = pagerLink(detailGroup.items[index - 1], 'prev') + pagerLink(detailGroup.items[index + 1], 'next');
     detailMain.appendChild(pager);
 }
+
+// 방문자 수: GoatCounter (DB 없이 외부 통계 서비스로 집계)
+// - 같은 사람(브라우저+IP)은 8시간 안에 다시 와도 한 번만 집계
+// - 본인 제외: 사이트 주소 뒤에 #toggle-goatcounter 를 붙여 한 번 열면 그 브라우저 방문은 집계하지 않음
+const GOATCOUNTER_CODE = 'smj'; // GoatCounter 사이트 코드 (예: https://내코드.goatcounter.com 의 '내코드')
+
+if (GOATCOUNTER_CODE) {
+    const gcBase = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
+    const normPath = () => location.pathname.replace(/index\.html$/, '') || '/';
+
+    // index.html 과 / 를 같은 페이지로 집계
+    window.goatcounter = { path: normPath };
+    const gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.dataset.goatcounter = `${gcBase}/count`;
+    document.head.appendChild(gc);
+
+    // 메인 푸터에 오늘 / 전체 방문자 수 표시 (응답은 최대 4시간 캐시)
+    const visitBox = document.getElementById('visitCount');
+    if (visitBox) {
+        const d = new Date();
+        const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const url = `${gcBase}/counter/${encodeURIComponent(normPath())}.json`;
+        const getCount = query => fetch(url + query)
+            .then(r => (r.status === 404 ? { count: '0' } : r.ok ? r.json() : Promise.reject(r.status)))
+            .then(j => j.count);
+
+        Promise.all([getCount(`?start=${today}`), getCount('')])
+            .then(([todayCount, totalCount]) => {
+                visitBox.querySelector('[data-visit="today"]').textContent = todayCount;
+                visitBox.querySelector('[data-visit="total"]').textContent = totalCount;
+                visitBox.hidden = false;
+            })
+            .catch(() => { /* 집계 서버 응답이 없으면 숫자 영역을 숨긴 채로 둠 */ });
+    }
+}
