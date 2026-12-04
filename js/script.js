@@ -264,7 +264,8 @@ if (detailMain && detailGroup) {
 }
 
 // 방문자 수: GoatCounter (DB 없이 외부 통계 서비스로 집계)
-// - 같은 사람(브라우저+IP)은 8시간 안에 다시 와도 한 번만 집계
+// - 같은 브라우저는 페이지마다 하루 한 번만 집계 요청을 보냄 (localStorage에 날짜 기록)
+// - GoatCounter 자체도 같은 사람(브라우저+IP)은 8시간 안에 다시 와도 한 번만 집계
 // - 본인 제외: 사이트 주소 뒤에 #toggle-goatcounter 를 붙여 한 번 열면 그 브라우저 방문은 집계하지 않음
 const GOATCOUNTER_CODE = 'smj'; // GoatCounter 사이트 코드 (예: https://내코드.goatcounter.com 의 '내코드')
 
@@ -272,8 +273,19 @@ if (GOATCOUNTER_CODE) {
     const gcBase = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
     const normPath = () => location.pathname.replace(/index\.html$/, '') || '/';
 
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+    // 오늘 이 브라우저에서 이미 집계한 페이지면 다시 보내지 않음
+    let countedToday = false;
+    try {
+        const seenKey = `gc_seen:${normPath()}`;
+        countedToday = localStorage.getItem(seenKey) === today;
+        if (!countedToday) localStorage.setItem(seenKey, today);
+    } catch (e) { /* 저장소를 못 쓰는 환경(일부 시크릿 모드)은 GoatCounter 기본 방식으로만 집계 */ }
+
     // index.html 과 / 를 같은 페이지로 집계
-    window.goatcounter = { path: normPath };
+    window.goatcounter = { path: normPath, no_onload: countedToday };
     const gc = document.createElement('script');
     gc.async = true;
     gc.src = 'https://gc.zgo.at/count.js';
@@ -283,8 +295,6 @@ if (GOATCOUNTER_CODE) {
     // 메인 푸터에 오늘 / 전체 방문자 수 표시 (응답은 최대 4시간 캐시)
     const visitBox = document.getElementById('visitCount');
     if (visitBox) {
-        const d = new Date();
-        const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         const url = `${gcBase}/counter/${encodeURIComponent(normPath())}.json`;
         const getCount = query => fetch(url + query)
             .then(r => (r.status === 404 ? { count: '0' } : r.ok ? r.json() : Promise.reject(r.status)))
